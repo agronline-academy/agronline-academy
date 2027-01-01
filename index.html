@@ -1,22 +1,392 @@
 <!doctype html>
 <html lang="pt-PT">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AGRONLINE Academy  — Demonstração</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AGRONLINE Academy</title>
 <style>
-:root{--green:#00843d;--yellow:#fce100;--red:#d71920;--blue:#1677c8;--ink:#18312a;--muted:#66756f;--bg:#f3f7f4;--line:#e1e9e4}*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font-weight:650}.primary{background:var(--green);color:#fff}.secondary{background:#e8f2ec;color:var(--green)}.danger{background:#fff0f0;color:var(--red)}header{background:linear-gradient(110deg,var(--green) 0 68%,var(--blue) 68%);color:#fff;padding:17px max(20px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px}header strong{font-size:19px;letter-spacing:.2px}header small{display:block;color:#e7f5ec}.asa{background:#fff;color:var(--green);font-weight:800;padding:7px 12px;border-radius:9px;letter-spacing:2px}.wrap{max-width:1120px;margin:auto;padding:28px 20px}.hero{background:white;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,5vw,54px);display:grid;grid-template-columns:1.4fr .8fr;gap:28px;align-items:center;box-shadow:0 8px 28px #153b2610}.eyebrow{color:var(--green);font-weight:750;text-transform:uppercase;font-size:12px;letter-spacing:1px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:10px 0 14px}.hero p{color:var(--muted);max-width:620px}.flag{height:12px;width:150px;border-radius:10px;background:linear-gradient(90deg,var(--green) 0 25%,var(--yellow) 25% 50%,var(--red) 50% 75%,var(--blue) 75%)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.hero-art{background:linear-gradient(145deg,#e8f5ec,#eaf3fc);border-radius:18px;min-height:220px;display:grid;place-items:center;text-align:center;padding:25px}.hero-art .leaf{font-size:70px}.hero-art b{display:block;color:var(--green);font-size:21px}.section-title{margin:34px 0 15px;font-size:22px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:21px}.card h3{margin:5px 0}.card p{color:var(--muted);margin:6px 0 15px}.tag{display:inline-block;border-radius:20px;padding:4px 9px;background:#fff8c9;color:#645600;font-size:12px;font-weight:700}.blue{background:#e8f2fc;color:#145d9a}.green{background:#e6f4eb;color:var(--green)}.panel{display:none}.panel.active{display:block}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#fff;border:1px solid var(--line);padding:17px;border-radius:14px}.stat strong{display:block;font-size:26px;color:var(--green)}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 20px}.nav button{background:#fff;color:var(--ink);border:1px solid var(--line)}.nav button.selected{background:var(--green);color:#fff;border-color:var(--green)}.notice{border-left:4px solid var(--yellow);background:#fffbea;padding:13px 15px;border-radius:8px;color:#5c5010;margin:15px 0}.form{display:grid;gap:12px;max-width:520px}.form label{font-weight:650;font-size:13px}.form input,.form select{display:block;width:100%;padding:11px;border:1px solid #cfdcd3;border-radius:9px;margin-top:5px;background:white}.muted{color:var(--muted);font-size:13px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.list{padding:0;list-style:none}.list li{padding:12px 0;border-bottom:1px solid var(--line)}footer{text-align:center;padding:25px;color:var(--muted);font-size:13px} @media(max-width:700px){.hero{grid-template-columns:1fr}.hero-art{min-height:160px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
-</style></head>
+:root{--green:#00843d;--yellow:#fce100;--red:#d71920;--blue:#1677c8;--ink:#18312a;--muted:#66756f;--bg:#f3f7f4;--line:#e1e9e4}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font-weight:650}
+.primary{background:var(--green);color:#fff}
+.secondary{background:#e8f2ec;color:var(--green)}
+.danger{background:#fff0f0;color:var(--red)}
+header{background:linear-gradient(110deg,var(--green) 0 68%,var(--blue) 68%);color:#fff;padding:17px max(20px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px}
+header strong{font-size:19px;letter-spacing:.2px}
+header small{display:block;color:#e7f5ec}
+.asa{background:#fff;color:var(--green);font-weight:800;padding:7px 12px;border-radius:9px;letter-spacing:2px}
+.wrap{max-width:1120px;margin:auto;padding:28px 20px}
+.hero{background:white;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,5vw,54px);display:grid;grid-template-columns:1.4fr .8fr;gap:28px;align-items:center;box-shadow:0 8px 28px #153b2610}
+.eyebrow{color:var(--green);font-weight:750;text-transform:uppercase;font-size:12px;letter-spacing:1px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:10px 0 14px}
+.hero p{color:var(--muted);max-width:620px}
+.flag{height:12px;width:150px;border-radius:10px;background:linear-gradient(90deg,var(--green) 0 25%,var(--yellow) 25% 50%,var(--red) 50% 75%,var(--blue) 75%)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-art{background:linear-gradient(145deg,#e8f5ec,#eaf3fc);border-radius:18px;min-height:220px;display:grid;place-items:center;text-align:center;padding:25px}
+.hero-art .leaf{font-size:70px}
+.hero-art b{display:block;color:var(--green);font-size:21px}
+.section-title{margin:34px 0 15px;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:21px}
+.card h3{margin:5px 0}
+.card p{color:var(--muted);margin:6px 0 15px}
+.tag{display:inline-block;border-radius:20px;padding:4px 9px;background:#fff8c9;color:#645600;font-size:12px;font-weight:700}
+.blue{background:#e8f2fc;color:#145d9a}
+.green{background:#e6f4eb;color:var(--green)}
+.panel{display:none}
+.panel.active{display:block}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:#fff;border:1px solid var(--line);padding:17px;border-radius:14px}
+.stat strong{display:block;font-size:26px;color:var(--green)}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 20px}
+.nav button{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.nav button.selected{background:var(--green);color:#fff;border-color:var(--green)}
+.notice{border-left:4px solid var(--yellow);background:#fffbea;padding:13px 15px;border-radius:8px;color:#5c5010;margin:15px 0}
+.form{display:grid;gap:12px;max-width:520px}
+.form label{font-weight:650;font-size:13px}
+.form input,.form select{display:block;width:100%;padding:11px;border:1px solid #cfdcd3;border-radius:9px;margin-top:5px;background:white}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.list{padding:0;list-style:none}
+.list li{padding:12px 0;border-bottom:1px solid var(--line)}
+.course-price{font-size:18px;font-weight:750;color:var(--green);margin:12px 0}
+.course-card{display:flex;flex-direction:column;align-items:flex-start}
+.course-card button{margin-top:auto}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero-art{min-height:160px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
 <body>
-<header><div><strong>AGRONLINE Academy</strong><small>Formação online • Moçambique</small></div><div class="asa">ASA</div></header>
+
+<header>
+  <div>
+    <strong>AGRONLINE Academy</strong>
+    <small>Formação online • Moçambique</small>
+  </div>
+  <div class="asa">ASA</div>
+</header>
+
 <main class="wrap">
+
 <section id="home" class="panel active">
- <div class="hero"><div><div class="flag"></div><div class="eyebrow" style="margin-top:18px">Aprender • Crescer • Transformar</div><h1>Conhecimento que transforma o futuro.</h1><p>Uma academia de formação online dedicada ao desenvolvimento de competências nas áreas de agropecuária e língua inglesa.</p><div class="actions"><button class="primary" onclick="show('register')">Inscrever-me</button><button class="secondary" onclick="show('login')">Entrar na minha conta</button></div></div><div class="hero-art"><div><div class="leaf">🌱</div><b>AGRONLINE Academy</b><span class="muted">Aprendizagem sem fronteiras</span></div></div></div>
- <h2 class="section-title">Cursos em destaque</h2><div class="grid"><article class="card"><span class="tag green">Agropecuária</span><h3>Agropecuária — Trilha Iniciante</h3><p>Formação intensiva online, com conteúdos orientados para a prática.</p><b>Promoção experimental: 800 MT</b></article><article class="card"><span class="tag blue">Língua Inglesa</span><h3>Curso de Inglês</h3><p>Quatro níveis de aprendizagem: A1, A2, B1 e B2.</p><b>Promoção A1: 800 MT/mês</b></article></div>
- <h2 class="section-title">Acesso à plataforma</h2><div class="grid"><article class="card"><h3>Área do formando</h3><p>Consulte aulas, materiais, calendário, pagamentos simulados e certificados de demonstração.</p><button class="secondary" onclick="show('login')">Aceder</button></article><article class="card"><h3>Painel dos coordenadores</h3><p>Área demonstrativa para acompanhar inscrições, cursos e gestão académica.</p><button class="secondary" onclick="show('admin')">Ver demonstração</button></article></div>
+  <div class="hero">
+    <div>
+      <div class="flag"></div>
+      <div class="eyebrow" style="margin-top:18px">Aprender • Crescer • Transformar</div>
+      <h1>Conhecimento que transforma o futuro.</h1>
+      <p>Uma academia de formação online dedicada ao desenvolvimento de competências nas áreas de agropecuária e língua inglesa.</p>
+      <div class="actions">
+        <button class="primary" onclick="show('register')">Inscrever-me</button>
+        <button class="secondary" onclick="show('login')">Entrar na minha conta</button>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div>
+        <div class="leaf">🌱</div>
+        <b>AGRONLINE Academy</b>
+        <span class="muted">Aprendizagem sem fronteiras</span>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Cursos disponíveis</h2>
+  <div id="courses-grid" class="grid">
+    <p class="notice">A carregar cursos...</p>
+  </div>
+
+  <h2 class="section-title">Acesso à plataforma</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>Área do formando</h3>
+      <p>Consulte aulas, materiais, calendário, pagamentos e certificados.</p>
+      <button class="secondary" onclick="show('login')">Aceder</button>
+    </article>
+    <article class="card">
+      <h3>Painel dos coordenadores</h3>
+      <p>Área demonstrativa para acompanhar inscrições, cursos e gestão académica.</p>
+      <button class="secondary" onclick="show('admin')">Ver demonstração</button>
+    </article>
+  </div>
 </section>
-<section id="register" class="panel"><div class="topline"><div><div class="eyebrow">Nova inscrição</div><h2>Formulário de inscrição</h2></div><button class="secondary" onclick="show('home')">Voltar</button></div><div class="card"><form class="form" onsubmit="event.preventDefault();document.getElementById('regmsg').hidden=false"><label>Nome completo<input required placeholder="Nome do formando"></label><label>Telefone<input required placeholder="+258 …"></label><label>E-mail<input type="email" required placeholder="nome@exemplo.com"></label><label>Residência<input placeholder="Distrito / Província"></label><label>Curso<select><option>Agropecuária</option><option>Inglês</option></select></label><label>Nível / Trilha<select><option>Trilha Iniciante</option><option>Trilha Avançada</option><option>A1 — Iniciante</option><option>A2 — Elementar</option><option>B1 — Intermediário</option><option>B2 — Inter-Avançado</option></select></label><label><input type="checkbox" required style="width:auto;display:inline"> Aceito a Política de Privacidade (demonstração)</label><button class="primary">Simular inscrição</button><p id="regmsg" class="notice" hidden>Simulação concluída. Nenhum dado foi enviado ou guardado.</p></form></div></section>
-<section id="login" class="panel"><div class="topline"><div><div class="eyebrow">Acesso experimental</div><h2>Entrar na minha conta</h2></div><button class="secondary" onclick="show('home')">Voltar</button></div><div class="card"><form class="form" onsubmit="event.preventDefault();show('student')"><label>E-mail<input type="email" required placeholder="formando@exemplo.com"></label><label>Palavra-passe<input type="password" required placeholder="Introduza qualquer texto para testar"></label><button class="primary">Entrar na demonstração</button></form><p class="muted">Não são verificadas credenciais reais. Utilize dados fictícios.</p></div></section>
-<section id="student" class="panel"><div class="topline"><div><div class="eyebrow">Área do formando</div><h2>Bem-vindo à tua área</h2></div><button class="secondary" onclick="show('home')">Sair</button></div><div class="notice">Conta de demonstração — os dados apresentados são fictícios.</div><div class="stats"><div class="stat"><span class="muted">Curso</span><strong style="font-size:18px">Inglês A1</strong></div><div class="stat"><span class="muted">Assiduidade</span><strong>85%</strong></div><div class="stat"><span class="muted">Progresso</span><strong>40%</strong></div></div><div class="grid" style="margin-top:15px"><div class="card"><h3>📅 Próximas aulas</h3><p>Inglês A1 • 18h00–19h00</p><p class="muted">Calendário de demonstração</p></div><div class="card"><h3>📚 Materiais</h3><p>Introdução ao curso</p><p class="muted">Materiais fictícios para visualização</p></div><div class="card"><h3>💳 Pagamentos</h3><p>Sem pagamentos registados</p><span class="tag">Modo de teste</span></div><div class="card"><h3>🏅 Certificados</h3><p>Ainda não existem certificados nesta conta.</p></div></div></section>
-<section id="admin" class="panel"><div class="topline"><div><div class="eyebrow">Administração</div><h2>Painel dos coordenadores</h2></div><button class="secondary" onclick="show('home')">Voltar</button></div><div class="notice">Painel visual de demonstração. Não contém contas reais nem operações administrativas activas.</div><div class="stats"><div class="stat"><span class="muted">Formandos</span><strong>24</strong></div><div class="stat"><span class="muted">Cursos activos</span><strong>2</strong></div><div class="stat"><span class="muted">Inscrições pendentes</span><strong>5</strong></div></div><div class="nav"><button class="selected" onclick="tab(this,'overview')">Resumo</button><button onclick="tab(this,'students')">Formandos</button><button onclick="tab(this,'courses')">Cursos</button><button onclick="tab(this,'payments')">Pagamentos</button><button onclick="tab(this,'reports')">Relatórios</button></div><div id="overview" class="admin-tab card"><h3>Resumo académico</h3><ul class="list"><li>Inscrições recebidas <b style="float:right">5</b></li><li>Formandos activos <b style="float:right">19</b></li><li>Turmas em funcionamento <b style="float:right">3</b></li></ul></div><div id="students" class="admin-tab card" hidden><h3>Formandos (dados fictícios)</h3><ul class="list"><li>Maria Exemplo — Inglês A1 <span class="tag green">Activa</span></li><li>João Demonstração — Agropecuária <span class="tag">Pendente</span></li><li>Ana Teste — Inglês B1 <span class="tag green">Activa</span></li></ul></div><div id="courses" class="admin-tab card" hidden><h3>Cursos</h3><ul class="list"><li>Curso de Inglês — A1, A2, B1 e B2</li><li>Agropecuária — Trilha Iniciante e Avançada</li></ul></div><div id="payments" class="admin-tab card" hidden><h3>Pagamentos</h3><p>Modo de teste: nenhum pagamento pode ser efectuado ou validado.</p></div><div id="reports" class="admin-tab card" hidden><h3>Relatórios</h3><p>Os indicadores apresentados são apenas ilustrativos.</p></div></section>
-</main><footer>AGRONLINE Academy · Demonstração experimental · ASA</footer>
-<script>function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}function tab(btn,id){document.querySelectorAll('.admin-tab').forEach(t=>t.hidden=true);document.getElementById(id).hidden=false;document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected')}</script>
-</body></html>
+
+<section id="register" class="panel">
+  <div class="topline">
+    <div>
+      <div class="eyebrow">Nova inscrição</div>
+      <h2>Formulário de inscrição</h2>
+    </div>
+    <button class="secondary" onclick="show('home')">Voltar</button>
+  </div>
+
+  <div class="card">
+    <div class="notice">
+      Preencha os seus dados e escolha o curso pretendido.
+      Este formulário ainda está em fase de ligação ao servidor.
+    </div>
+    <form class="form" id="registration-form">
+      <label>Nome completo
+        <input id="reg-name" required placeholder="Nome do formando">
+      </label>
+      <label>Telefone
+        <input id="reg-phone" required placeholder="+258 ...">
+      </label>
+      <label>E-mail
+        <input id="reg-email" type="email" required placeholder="nome@exemplo.com">
+      </label>
+      <label>Residência
+        <input id="reg-residence" placeholder="Distrito / Província">
+      </label>
+      <label>Curso pretendido
+        <select id="course-select" required>
+          <option value="">A carregar cursos...</option>
+        </select>
+      </label>
+      <label>
+        <input type="checkbox" required style="width:auto;display:inline">
+        Confirmo que os dados indicados estão correctos.
+      </label>
+      <button class="primary" type="submit">Enviar inscrição</button>
+      <p id="regmsg" class="notice" hidden></p>
+    </form>
+  </div>
+</section>
+
+<section id="login" class="panel">
+  <div class="topline">
+    <div>
+      <div class="eyebrow">Acesso experimental</div>
+      <h2>Entrar na minha conta</h2>
+    </div>
+    <button class="secondary" onclick="show('home')">Voltar</button>
+  </div>
+  <div class="card">
+    <form class="form" onsubmit="event.preventDefault();show('student')">
+      <label>E-mail
+        <input type="email" required placeholder="formando@exemplo.com">
+      </label>
+      <label>Palavra-passe
+        <input type="password" required placeholder="Palavra-passe">
+      </label>
+      <button class="primary">Entrar na demonstração</button>
+    </form>
+    <p class="muted">A autenticação de contas reais ainda não está activa. Utilize dados fictícios nesta demonstração.</p>
+  </div>
+</section>
+
+<section id="student" class="panel">
+  <div class="topline">
+    <div>
+      <div class="eyebrow">Área do formando</div>
+      <h2>Bem-vindo à tua área</h2>
+    </div>
+    <button class="secondary" onclick="show('home')">Sair</button>
+  </div>
+  <div class="notice">Conta de demonstração — os dados apresentados são fictícios.</div>
+  <div class="stats">
+    <div class="stat"><span class="muted">Curso</span><strong style="font-size:18px">Inglês A1</strong></div>
+    <div class="stat"><span class="muted">Assiduidade</span><strong>85%</strong></div>
+    <div class="stat"><span class="muted">Progresso</span><strong>40%</strong></div>
+  </div>
+  <div class="grid" style="margin-top:15px">
+    <div class="card"><h3>📅 Próximas aulas</h3><p>Inglês A1 • 18h00–19h00</p><p class="muted">Calendário de demonstração</p></div>
+    <div class="card"><h3>📚 Materiais</h3><p>Introdução ao curso</p><p class="muted">Materiais fictícios para visualização</p></div>
+    <div class="card"><h3>💳 Pagamentos</h3><p>Sem pagamentos registados</p><span class="tag">Modo de teste</span></div>
+    <div class="card"><h3>🏅 Certificados</h3><p>Ainda não existem certificados nesta conta.</p></div>
+  </div>
+</section>
+
+<section id="admin" class="panel">
+  <div class="topline">
+    <div>
+      <div class="eyebrow">Administração</div>
+      <h2>Painel dos coordenadores</h2>
+    </div>
+    <button class="secondary" onclick="show('home')">Voltar</button>
+  </div>
+  <div class="notice">Painel visual de demonstração. Não contém contas reais nem operações administrativas activas.</div>
+  <div class="stats">
+    <div class="stat"><span class="muted">Formandos</span><strong>24</strong></div>
+    <div class="stat"><span class="muted">Cursos activos</span><strong id="admin-course-count">0</strong></div>
+    <div class="stat"><span class="muted">Inscrições pendentes</span><strong>5</strong></div>
+  </div>
+  <div class="nav">
+    <button class="selected" onclick="tab(this,'overview')">Resumo</button>
+    <button onclick="tab(this,'students')">Formandos</button>
+    <button onclick="tab(this,'courses')">Cursos</button>
+    <button onclick="tab(this,'payments')">Pagamentos</button>
+    <button onclick="tab(this,'reports')">Relatórios</button>
+  </div>
+  <div id="overview" class="admin-tab card">
+    <h3>Resumo académico</h3>
+    <ul class="list">
+      <li>Inscrições recebidas <b style="float:right">5</b></li>
+      <li>Formandos activos <b style="float:right">19</b></li>
+      <li>Turmas em funcionamento <b style="float:right">3</b></li>
+    </ul>
+  </div>
+  <div id="students" class="admin-tab card" hidden>
+    <h3>Formandos (dados fictícios)</h3>
+    <ul class="list">
+      <li>Maria Exemplo — Inglês A1 <span class="tag green">Activa</span></li>
+      <li>João Demonstração — Agropecuária <span class="tag">Pendente</span></li>
+      <li>Ana Teste — Inglês B1 <span class="tag green">Activa</span></li>
+    </ul>
+  </div>
+  <div id="courses" class="admin-tab card" hidden>
+    <h3>Cursos</h3>
+    <p>Os cursos activos são carregados a partir da base de dados no catálogo público.</p>
+  </div>
+  <div id="payments" class="admin-tab card" hidden>
+    <h3>Pagamentos</h3>
+    <p>Modo de teste: nenhum pagamento pode ser efectuado ou validado.</p>
+  </div>
+  <div id="reports" class="admin-tab card" hidden>
+    <h3>Relatórios</h3>
+    <p>Os indicadores apresentados são apenas ilustrativos.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>AGRONLINE Academy · Versão em desenvolvimento · Moçambique</footer>
+
+<script>
+let courses = [];
+
+function show(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function tab(btn,id) {
+  document.querySelectorAll('.admin-tab').forEach(t => t.hidden = true);
+  document.getElementById(id).hidden = false;
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function addText(parent,tag,text,className) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  if (className) element.className = className;
+  parent.appendChild(element);
+  return element;
+}
+
+function formatMT(value) {
+  return Number(value || 0).toLocaleString('pt-PT') + ' MT';
+}
+
+function isEnglish(course) {
+  const text = ((course.categoria || '') + ' ' + (course.nome_curso || '')).toLowerCase();
+  return text.includes('ingl') || text.includes('english');
+}
+
+function renderCourses(data) {
+  const grid = document.getElementById('courses-grid');
+  const select = document.getElementById('course-select');
+  grid.replaceChildren();
+  select.replaceChildren();
+
+  const placeholder = document.createElement('option');
+  placeholder.value = '';
+  placeholder.textContent = 'Seleccione um curso';
+  select.appendChild(placeholder);
+
+  if (!Array.isArray(data) || data.length === 0) {
+    addText(grid,'p','Não existem cursos activos disponíveis neste momento.','notice');
+    addText(select,'option','Não existem cursos disponíveis','');
+    return;
+  }
+
+  data.forEach(course => {
+    const option = document.createElement('option');
+    option.value = String(course.id);
+    option.textContent = course.nome_curso + (course.nivel ? ' — ' + course.nivel : '');
+    select.appendChild(option);
+
+    const card = document.createElement('article');
+    card.className = 'card course-card';
+
+    const english = isEnglish(course);
+    addText(card,'span',english ? 'Língua Inglesa' : 'Agropecuária','tag ' + (english ? 'blue' : 'green'));
+    addText(card,'h3',course.nome_curso || 'Curso');
+
+    if (course.nivel) addText(card,'p','Nível: ' + course.nivel);
+    if (course.duracao_meses) addText(card,'p','Duração: ' + course.duracao_meses + ' meses');
+    if (course.modalidade) addText(card,'p','Modalidade: ' + course.modalidade);
+
+    const price = document.createElement('div');
+    price.className = 'course-price';
+
+    if (english && course.mensalidade_promocional_mt) {
+      price.textContent = 'Promoção: ' + formatMT(course.mensalidade_promocional_mt) + '/mês';
+      card.appendChild(price);
+
+      if (course.mensalidade_mt) {
+        addText(card,'p','Preço normal: ' + formatMT(course.mensalidade_mt) + '/mês');
+      }
+    } else {
+      price.textContent = 'Mensalidade: ' + formatMT(course.mensalidade_mt);
+      card.appendChild(price);
+    }
+
+    if (course.taxa_inscricao_mt) {
+      addText(card,'p','Taxa de inscrição: ' + formatMT(course.taxa_inscricao_mt));
+    }
+
+    const button = document.createElement('button');
+    button.className = 'primary';
+    button.textContent = 'Inscrever-me';
+    button.type = 'button';
+    button.addEventListener('click',() => openRegistration(course.id));
+    card.appendChild(button);
+
+    grid.appendChild(card);
+  });
+
+  document.getElementById('admin-course-count').textContent = data.length;
+}
+
+async function loadCourses() {
+  const grid = document.getElementById('courses-grid');
+  try {
+    const response = await fetch('/api/cursos');
+    if (!response.ok) throw new Error('Não foi possível consultar os cursos.');
+
+    const data = await response.json();
+    courses = Array.isArray(data) ? data : (data.cursos || []);
+    renderCourses(courses);
+  } catch (error) {
+    grid.replaceChildren();
+    addText(grid,'p','Não foi possível carregar os cursos. Verifique a ligação ao servidor e tente novamente.','notice');
+
+    const retry = document.createElement('button');
+    retry.className = 'secondary';
+    retry.textContent = 'Tentar novamente';
+    retry.addEventListener('click',loadCourses);
+    grid.appendChild(retry);
+  }
+}
+
+function openRegistration(courseId) {
+  show('register');
+  document.getElementById('course-select').value = String(courseId);
+}
+
+document.getElementById('registration-form').addEventListener('submit',function(event) {
+  event.preventDefault();
+  const message = document.getElementById('regmsg');
+  message.hidden = false;
+  message.textContent = 'O formulário ainda não está ligado ao servidor. A sua inscrição não foi enviada nem guardada. Esta ligação será activada na próxima etapa.';
+});
+
+document.addEventListener('DOMContentLoaded',loadCourses);
+</script>
+
+</body>
+</html>
