@@ -19,6 +19,39 @@ export default {
       }
     }
 
+    if (url.pathname === "/api/cursos") {
+      try {
+        const { results } = await env.DB.prepare(`
+          SELECT
+            id,
+            nome_curso,
+            categoria,
+            nivel,
+            duracao_meses,
+            mensalidade_mt,
+            taxa_inscricao_mt,
+            mensalidade_promocional_mt,
+            vagas_promocionais,
+            vagas_promocionais_ocupadas,
+            modalidade
+          FROM cursos
+          WHERE estado = 'activo'
+          ORDER BY id
+        `).all();
+
+        return Response.json({
+          status: "ok",
+          total: results.length,
+          cursos: results
+        });
+      } catch (error) {
+        return Response.json({
+          status: "error",
+          message: "Não foi possível carregar os cursos."
+        }, { status: 500 });
+      }
+    }
+
     return env.ASSETS.fetch(request);
   }
 };
