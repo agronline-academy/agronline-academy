@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
+  "name": "patient-fire-c6de",
+  "main": "./src/index.js",
+  "compatibility_date": "2027-01-01",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "agronline_academy_db",
+      "database_id": "577d56ee-95d9-4603-8622-bf32b8f23d8a"
+    }
+  ]
+}
