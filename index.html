@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AGRONLINE Academy</title>
+
 <style>
 :root {
  --green:#00843d;
@@ -65,6 +66,7 @@ header small{display:block;color:#e7f5ec}
 .person h3{margin:12px 0 3px}
 .person p{margin:4px 0;color:var(--muted)}
 footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+
 @media(max-width:700px){
  .hero{grid-template-columns:1fr}
  .hero-art{min-height:160px}
@@ -73,6 +75,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -93,11 +96,13 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
    <div class="eyebrow" style="margin-top:18px">Aprender • Crescer • Transformar</div>
    <h1>Conhecimento que transforma o futuro.</h1>
    <p>Uma academia de formação online dedicada ao desenvolvimento de competências nas áreas de agropecuária e língua inglesa.</p>
+
    <div class="actions">
     <button class="primary" onclick="show('register')">Inscrever-me</button>
     <button class="secondary" onclick="show('login')">Entrar na minha conta</button>
    </div>
   </div>
+
   <div class="hero-art">
    <div>
     <div class="leaf">🌱</div>
@@ -108,6 +113,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
  </div>
 
  <h2 class="section-title">Cursos em destaque</h2>
+
  <div id="courses" class="grid">
   <article class="card">
    <span class="tag green">Agropecuária</span>
@@ -115,6 +121,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
    <p>Formação orientada para a adaptação aos efeitos do El Niño e a produção em condições de seca e estiagem.</p>
    <button class="primary" onclick="show('register')">Inscrever-me</button>
   </article>
+
   <article class="card">
    <span class="tag blue">Língua Inglesa</span>
    <h3>Inglês Geral</h3>
@@ -127,32 +134,36 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
  <p>Conheça a equipa responsável pela coordenação da AGRONLINE Academy.</p>
 
  <div class="team">
+
   <article class="person">
-   <img src="images/WhatsApp%20Image%202026-12-27%20at%2010.21.17%20PM.jpeg"
-        alt="Alberto Sebastião Aminosse"
-        onerror="this.style.display='none'">
+   <img
+    src="WhatsApp%20Image%202026-12-27%20at%2010.21.17%20PM.jpeg"
+    alt="Alberto Sebastião Aminosse">
    <h3>Alberto Sebastião Aminosse</h3>
    <p><strong>Engenheiro Agrícola</strong></p>
    <p>Criador e Coordenador Principal</p>
   </article>
 
   <article class="person">
-   <img src="images/WhatsApp%20Image%202026-12-27%20at%2010.38.48%20PM.jpeg"
-        alt="Maria Benjamin Machine"
-        onerror="this.style.display='none'">
+   <img
+    src="WhatsApp%20Image%202026-12-27%20at%2010.38.48%20PM.jpeg"
+    alt="Maria Benjamin Machine">
    <h3>Maria Benjamin Machine</h3>
    <p><strong>Engenheira Agrícola</strong></p>
    <p>Coordenadora</p>
   </article>
+
  </div>
 
  <h2 class="section-title">Acesso à plataforma</h2>
+
  <div class="grid">
   <article class="card">
    <h3>Área do formando</h3>
    <p>Consulte aulas, materiais, calendário, pagamentos e certificados.</p>
    <button class="secondary" onclick="show('login')">Aceder</button>
   </article>
+
   <article class="card">
    <h3>Painel dos coordenadores</h3>
    <p>Área demonstrativa para acompanhar inscrições, cursos e gestão académica.</p>
@@ -161,6 +172,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
  </div>
 
  <h2 class="section-title">Contactos</h2>
+
  <div class="card">
   <p><strong>WhatsApp / Vodacom:</strong> +258 84 282 4043</p>
   <p><strong>Movitel:</strong> +258 86 282 4043</p>
@@ -170,16 +182,34 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 </section>
 
 <section id="register" class="panel">
+
  <div class="topline">
-  <div><div class="eyebrow">Nova inscrição</div><h2>Formulário de inscrição</h2></div>
+  <div>
+   <div class="eyebrow">Nova inscrição</div>
+   <h2>Formulário de inscrição</h2>
+  </div>
   <button class="secondary" onclick="show('home')">Voltar</button>
  </div>
+
  <div class="card">
   <form class="form" onsubmit="event.preventDefault();document.getElementById('regmsg').hidden=false">
-   <label>Nome completo<input required placeholder="Nome do formando"></label>
-   <label>Telefone<input required placeholder="+258 …"></label>
-   <label>E-mail<input type="email" required placeholder="nome@exemplo.com"></label>
-   <label>Residência<input placeholder="Distrito / Província"></label>
+
+   <label>Nome completo
+    <input required placeholder="Nome do formando">
+   </label>
+
+   <label>Telefone
+    <input required placeholder="+258 …">
+   </label>
+
+   <label>E-mail
+    <input type="email" required placeholder="nome@exemplo.com">
+   </label>
+
+   <label>Residência
+    <input placeholder="Distrito / Província">
+   </label>
+
    <label>Curso
     <select required>
      <option value="">Seleccione o curso</option>
@@ -187,6 +217,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
      <option>Inglês Geral</option>
     </select>
    </label>
+
    <label>Nível / Trilha
     <select required>
      <option value="">Seleccione o nível</option>
@@ -198,39 +229,67 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
      <option>B2 — Inter-Avançado</option>
     </select>
    </label>
-   <label><input type="checkbox" required style="width:auto;display:inline"> Aceito a Política de Privacidade (demonstração)</label>
+
+   <label>
+    <input type="checkbox" required style="width:auto;display:inline">
+    Aceito a Política de Privacidade (demonstração)
+   </label>
+
    <button class="primary">Simular inscrição</button>
-   <p id="regmsg" class="notice" hidden>Simulação concluída. Nenhum dado foi enviado ou guardado.</p>
+
+   <p id="regmsg" class="notice" hidden>
+    Simulação concluída. Nenhum dado foi enviado ou guardado.
+   </p>
+
   </form>
  </div>
 </section>
 
 <section id="login" class="panel">
+
  <div class="topline">
-  <div><div class="eyebrow">Acesso experimental</div><h2>Entrar na minha conta</h2></div>
+  <div>
+   <div class="eyebrow">Acesso experimental</div>
+   <h2>Entrar na minha conta</h2>
+  </div>
   <button class="secondary" onclick="show('home')">Voltar</button>
  </div>
+
  <div class="card">
   <form class="form" onsubmit="event.preventDefault();show('student')">
-   <label>E-mail<input type="email" required placeholder="formando@exemplo.com"></label>
-   <label>Palavra-passe<input type="password" required placeholder="Introduza qualquer texto para testar"></label>
+   <label>E-mail
+    <input type="email" required placeholder="formando@exemplo.com">
+   </label>
+
+   <label>Palavra-passe
+    <input type="password" required placeholder="Introduza qualquer texto para testar">
+   </label>
+
    <button class="primary">Entrar na demonstração</button>
   </form>
+
   <p class="muted">Não são verificadas credenciais reais. Utilize dados fictícios.</p>
  </div>
 </section>
 
 <section id="student" class="panel">
+
  <div class="topline">
-  <div><div class="eyebrow">Área do formando</div><h2>Bem-vindo à tua área</h2></div>
+  <div>
+   <div class="eyebrow">Área do formando</div>
+   <h2>Bem-vindo à tua área</h2>
+  </div>
   <button class="secondary" onclick="show('home')">Sair</button>
  </div>
+
  <div class="notice">Conta de demonstração — os dados apresentados são fictícios.</div>
+
  <div class="stats">
   <div class="stat"><span class="muted">Curso</span><strong style="font-size:18px">Inglês A1</strong></div>
   <div class="stat"><span class="muted">Assiduidade</span><strong>85%</strong></div>
   <div class="stat"><span class="muted">Progresso</span><strong>40%</strong></div>
  </div>
+
  <div class="grid" style="margin-top:15px">
   <div class="card"><h3>📅 Próximas aulas</h3><p>Inglês A1 • 18h00–19h00</p><p class="muted">Calendário de demonstração</p></div>
   <div class="card"><h3>📚 Materiais</h3><p>Introdução ao curso</p><p class="muted">Materiais fictícios para visualização</p></div>
@@ -240,16 +299,23 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 </section>
 
 <section id="admin" class="panel">
+
  <div class="topline">
-  <div><div class="eyebrow">Administração</div><h2>Painel dos coordenadores</h2></div>
+  <div>
+   <div class="eyebrow">Administração</div>
+   <h2>Painel dos coordenadores</h2>
+  </div>
   <button class="secondary" onclick="show('home')">Voltar</button>
  </div>
+
  <div class="notice">Painel visual de demonstração. Não contém contas reais nem operações administrativas activas.</div>
+
  <div class="stats">
   <div class="stat"><span class="muted">Formandos</span><strong>24</strong></div>
   <div class="stat"><span class="muted">Cursos activos</span><strong>2</strong></div>
   <div class="stat"><span class="muted">Inscrições pendentes</span><strong>5</strong></div>
  </div>
+
  <div class="nav">
   <button class="selected" onclick="tab(this,'overview')">Resumo</button>
   <button onclick="tab(this,'students')">Formandos</button>
@@ -257,6 +323,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
   <button onclick="tab(this,'payments')">Pagamentos</button>
   <button onclick="tab(this,'reports')">Relatórios</button>
  </div>
+
  <div id="overview" class="admin-tab card">
   <h3>Resumo académico</h3>
   <ul class="list">
@@ -265,6 +332,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
    <li>Turmas em funcionamento <b style="float:right">3</b></li>
   </ul>
  </div>
+
  <div id="students" class="admin-tab card" hidden>
   <h3>Formandos (dados fictícios)</h3>
   <ul class="list">
@@ -273,6 +341,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
    <li>Ana Teste — Inglês B1 <span class="tag green">Activa</span></li>
   </ul>
  </div>
+
  <div id="courses-admin" class="admin-tab card" hidden>
   <h3>Cursos</h3>
   <ul class="list">
@@ -280,14 +349,17 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
    <li>Agropecuária — Trilha Iniciante e Avançada</li>
   </ul>
  </div>
+
  <div id="payments" class="admin-tab card" hidden>
   <h3>Pagamentos</h3>
   <p>Modo de teste: nenhum pagamento pode ser efectuado ou validado.</p>
  </div>
+
  <div id="reports" class="admin-tab card" hidden>
   <h3>Relatórios</h3>
   <p>Os indicadores apresentados são apenas ilustrativos.</p>
  </div>
+
 </section>
 
 </main>
@@ -302,6 +374,7 @@ function show(id){
  document.getElementById(id).classList.add('active');
  window.scrollTo({top:0,behavior:'smooth'});
 }
+
 function tab(btn,id){
  document.querySelectorAll('.admin-tab').forEach(t=>t.hidden=true);
  document.getElementById(id).hidden=false;
