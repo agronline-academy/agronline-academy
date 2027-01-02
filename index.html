@@ -192,196 +192,54 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
  </div>
 
  <div class="card">
-  <form class="form" onsubmit="event.preventDefault();document.getElementById('regmsg').hidden=false">
+ <form class="form" onsubmit="enviarInscricao(event)">
 
-   <label>Nome completo
-    <input required placeholder="Nome do formando">
-   </label>
+  <label>Nome completo
+    <input name="nome_completo" required maxlength="150"
+      placeholder="Nome do formando">
+  </label>
 
-   <label>Telefone
-    <input required placeholder="+258 …">
-   </label>
+  <label>Telefone
+    <input name="telefone" required maxlength="30"
+      placeholder="+258 ...">
+  </label>
 
-   <label>E-mail
-    <input type="email" required placeholder="nome@exemplo.com">
-   </label>
+  <label>E-mail
+    <input name="email" type="email" required maxlength="150"
+      placeholder="nome@exemplo.com">
+  </label>
 
-   <label>Residência
-    <input placeholder="Distrito / Província">
-   </label>
+  <label>Residência
+    <input name="residencia" placeholder="Distrito / Província">
+  </label>
 
-   <label>Curso
-    <select required>
-     <option value="">Seleccione o curso</option>
-     <option>Agropecuária</option>
-     <option>Inglês Geral</option>
+  <label>Curso
+    <select name="curso" required>
+      <option value="">Seleccione o curso</option>
+      <option value="Agropecuária">Agropecuária</option>
+      <option value="Inglês Geral">Inglês Geral</option>
     </select>
-   </label>
+  </label>
 
-   <label>Nível / Trilha
-    <select required>
-     <option value="">Seleccione o nível</option>
-     <option>Trilha Iniciante</option>
-     <option>Trilha Avançada</option>
-     <option>A1 — Iniciante</option>
-     <option>A2 — Elementar</option>
-     <option>B1 — Intermediário</option>
-     <option>B2 — Inter-Avançado</option>
+  <label>Nível / Trilha
+    <select name="nivel" required>
+      <option value="">Seleccione o nível</option>
+      <option value="Trilha Iniciante">Trilha Iniciante</option>
+      <option value="Trilha Avançada">Trilha Avançada</option>
+      <option value="A1 - Iniciante">A1 — Iniciante</option>
+      <option value="A2 - Elementar">A2 — Elementar</option>
+      <option value="B1 - Intermediário">B1 — Intermediário</option>
+      <option value="B2 - Inter-Avançado">B2 — Inter-Avançado</option>
     </select>
-   </label>
+  </label>
 
-   <label>
+  <label>
     <input type="checkbox" required style="width:auto;display:inline">
-    Aceito a Política de Privacidade (demonstração)
-   </label>
+    Aceito a Política de Privacidade
+  </label>
 
-   <button class="primary">Simular inscrição</button>
+  <button class="primary" type="submit">Enviar inscrição</button>
 
-   <p id="regmsg" class="notice" hidden>
-    Simulação concluída. Nenhum dado foi enviado ou guardado.
-   </p>
+  <p id="regmsg" class="notice" hidden></p>
 
-  </form>
- </div>
-</section>
-
-<section id="login" class="panel">
-
- <div class="topline">
-  <div>
-   <div class="eyebrow">Acesso experimental</div>
-   <h2>Entrar na minha conta</h2>
-  </div>
-  <button class="secondary" onclick="show('home')">Voltar</button>
- </div>
-
- <div class="card">
-  <form class="form" onsubmit="event.preventDefault();show('student')">
-   <label>E-mail
-    <input type="email" required placeholder="formando@exemplo.com">
-   </label>
-
-   <label>Palavra-passe
-    <input type="password" required placeholder="Introduza qualquer texto para testar">
-   </label>
-
-   <button class="primary">Entrar na demonstração</button>
-  </form>
-
-  <p class="muted">Não são verificadas credenciais reais. Utilize dados fictícios.</p>
- </div>
-</section>
-
-<section id="student" class="panel">
-
- <div class="topline">
-  <div>
-   <div class="eyebrow">Área do formando</div>
-   <h2>Bem-vindo à tua área</h2>
-  </div>
-  <button class="secondary" onclick="show('home')">Sair</button>
- </div>
-
- <div class="notice">Conta de demonstração — os dados apresentados são fictícios.</div>
-
- <div class="stats">
-  <div class="stat"><span class="muted">Curso</span><strong style="font-size:18px">Inglês A1</strong></div>
-  <div class="stat"><span class="muted">Assiduidade</span><strong>85%</strong></div>
-  <div class="stat"><span class="muted">Progresso</span><strong>40%</strong></div>
- </div>
-
- <div class="grid" style="margin-top:15px">
-  <div class="card"><h3>📅 Próximas aulas</h3><p>Inglês A1 • 18h00–19h00</p><p class="muted">Calendário de demonstração</p></div>
-  <div class="card"><h3>📚 Materiais</h3><p>Introdução ao curso</p><p class="muted">Materiais fictícios para visualização</p></div>
-  <div class="card"><h3>💳 Pagamentos</h3><p>Sem pagamentos registados</p><span class="tag">Modo de teste</span></div>
-  <div class="card"><h3>🏅 Certificados</h3><p>Ainda não existem certificados nesta conta.</p></div>
- </div>
-</section>
-
-<section id="admin" class="panel">
-
- <div class="topline">
-  <div>
-   <div class="eyebrow">Administração</div>
-   <h2>Painel dos coordenadores</h2>
-  </div>
-  <button class="secondary" onclick="show('home')">Voltar</button>
- </div>
-
- <div class="notice">Painel visual de demonstração. Não contém contas reais nem operações administrativas activas.</div>
-
- <div class="stats">
-  <div class="stat"><span class="muted">Formandos</span><strong>24</strong></div>
-  <div class="stat"><span class="muted">Cursos activos</span><strong>2</strong></div>
-  <div class="stat"><span class="muted">Inscrições pendentes</span><strong>5</strong></div>
- </div>
-
- <div class="nav">
-  <button class="selected" onclick="tab(this,'overview')">Resumo</button>
-  <button onclick="tab(this,'students')">Formandos</button>
-  <button onclick="tab(this,'courses-admin')">Cursos</button>
-  <button onclick="tab(this,'payments')">Pagamentos</button>
-  <button onclick="tab(this,'reports')">Relatórios</button>
- </div>
-
- <div id="overview" class="admin-tab card">
-  <h3>Resumo académico</h3>
-  <ul class="list">
-   <li>Inscrições recebidas <b style="float:right">5</b></li>
-   <li>Formandos activos <b style="float:right">19</b></li>
-   <li>Turmas em funcionamento <b style="float:right">3</b></li>
-  </ul>
- </div>
-
- <div id="students" class="admin-tab card" hidden>
-  <h3>Formandos (dados fictícios)</h3>
-  <ul class="list">
-   <li>Maria Exemplo — Inglês A1 <span class="tag green">Activa</span></li>
-   <li>João Demonstração — Agropecuária <span class="tag">Pendente</span></li>
-   <li>Ana Teste — Inglês B1 <span class="tag green">Activa</span></li>
-  </ul>
- </div>
-
- <div id="courses-admin" class="admin-tab card" hidden>
-  <h3>Cursos</h3>
-  <ul class="list">
-   <li>Curso de Inglês — A1, A2, B1 e B2</li>
-   <li>Agropecuária — Trilha Iniciante e Avançada</li>
-  </ul>
- </div>
-
- <div id="payments" class="admin-tab card" hidden>
-  <h3>Pagamentos</h3>
-  <p>Modo de teste: nenhum pagamento pode ser efectuado ou validado.</p>
- </div>
-
- <div id="reports" class="admin-tab card" hidden>
-  <h3>Relatórios</h3>
-  <p>Os indicadores apresentados são apenas ilustrativos.</p>
- </div>
-
-</section>
-
-</main>
-
-<footer>
- AGRONLINE Academy · Formação online · ASA
-</footer>
-
-<script>
-function show(id){
- document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function tab(btn,id){
- document.querySelectorAll('.admin-tab').forEach(t=>t.hidden=true);
- document.getElementById(id).hidden=false;
- document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('selected'));
- btn.classList.add('selected');
-}
-</script>
-
-</body>
-</html>
+</form>
